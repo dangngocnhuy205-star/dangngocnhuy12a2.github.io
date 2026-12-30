@@ -1352,3 +1352,659 @@
     </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường THPT Lê Duẩn - Tây Ninh | Cổng Thông Tin Giới Thiệu</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & Playfair Display cho điểm nhấn trích dẫn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình Tailwind & CSS tùy chỉnh bổ sung -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        school: {
+                            navy: '#0f294a',
+                            blue: '#1a4980',
+                            light: '#eef4fa',
+                            gold: '#f59e0b',
+                            amber: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS tùy chỉnh cho hiệu ứng mượt mà và thẻ HTML chuẩn */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .hero-pattern {
+            background-color: #0f294a;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px),
+                              linear-gradient(135deg, #0f294a 0%, #1a4980 65%, #0c356a 100%);
+            background-size: 28px 28px, 100% 100%;
+        }
+        .custom-blockquote {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Hiệu ứng kẻ sọc (zebra striping) và hover cho bảng */
+        .styled-table tbody tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+        .styled-table tbody tr {
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .styled-table tbody tr:hover {
+            background-color: #fef3c7 !important;
+        }
+        /* Hiệu ứng xuất hiện nhẹ cho modal/toast */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-toast {
+            animation: fadeSlideUp 0.35s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- ==================== 1. THANH ĐIỀU HƯỚNG (STICKY NAVBAR) ==================== -->
+    <header class="sticky top-0 z-50 bg-school-navy/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo & Tên trường -->
+                <a href="#trang-chu" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Biểu tượng ngọn đuốc / sách giáo dục (SVG) -->
+                        <svg class="w-6 h-6 md:w-7 md:h-7 text-school-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-sm md:text-lg font-extrabold tracking-wide text-white">THPT LÊ DUẨN</span>
+                        <span class="block text-[11px] md:text-xs font-medium text-amber-300 tracking-wider uppercase">Tây Ninh • Tri Thức & Tương Lai</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+                    <a href="#gioi-thieu" class="hover:text-amber-400 transition-colors py-2">Giới thiệu</a>
+                    <a href="#danh-sach" class="hover:text-amber-400 transition-colors py-2">Hoạt động & Nội quy</a>
+                    <a href="#lich-hoc" class="hover:text-amber-400 transition-colors py-2">Thời khóa biểu</a>
+                    <a href="#thu-vien" class="hover:text-amber-400 transition-colors py-2">Thư viện & Media</a>
+                    <a href="#nhung-iframe" class="hover:text-amber-400 transition-colors py-2">Bản đồ & Cổng TT</a>
+                    <a href="#lien-he" class="hover:text-amber-400 transition-colors py-2">Đăng ký tư vấn</a>
+                    <button type="button" onclick="openGuideModal()"
+                            class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-amber-400/50 text-amber-300 font-semibold px-3.5 py-2 rounded-full transition-colors">
+                        <span>📖 Hướng dẫn</span>
+                    </button>
+                    <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer"
+                       class="ml-1 inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-school-navy font-bold px-4 py-2.5 rounded-full shadow-md transition-all hover:shadow-amber-500/30">
+                        <span>Web Chính Thức</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg>
+                    </a>
+                </nav>
+
+                <!-- Nút mở menu Mobile -->
+                <button id="mobileMenuBtn" aria-label="Mở menu" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile thả xuống -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-school-navy border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <a href="#gioi-thieu" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Giới thiệu</a>
+            <a href="#danh-sach" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Hoạt động & Nội quy</a>
+            <a href="#lich-hoc" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Thời khóa biểu</a>
+            <a href="#thu-vien" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Thư viện & Media</a>
+            <a href="#nhung-iframe" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Bản đồ & Cổng TT</a>
+            <a href="#lien-he" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 transition">Đăng ký tư vấn</a>
+            <button type="button" onclick="openGuideModal()"
+                    class="w-full text-left px-3 py-2.5 rounded-lg text-amber-300 hover:bg-white/10 transition font-semibold">
+                📖 Hướng dẫn & Giới thiệu chi tiết
+            </button>
+            <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer"
+               class="block text-center mt-2 bg-amber-500 text-school-navy font-bold px-4 py-2.5 rounded-xl">
+                Truy cập thptleduan.giaoductayninh.vn ↗
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section id="trang-chu" class="hero-pattern text-white py-16 md:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    Sở Giáo dục và Đào tạo Tây Ninh
+                </span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                    Chào mừng đến với <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500">
+                        Trường THPT Lê Duẩn - Tây Ninh
+                    </span>
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    Môi trường giáo dục <strong>năng động, kỷ cương, chất lượng cao</strong> — nơi chắp cánh ước mơ, bồi dưỡng nhân cách và phát triển toàn diện năng lực cho thế hệ trẻ tỉnh nhà.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-school-navy font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                        <span>Truy cập Cổng thông tin Trường</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                    <a href="#lien-he" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
+                        Đăng ký tư vấn tuyển sinh
+                    </a>
+                    <button type="button" onclick="openGuideModal()"
+                            class="inline-flex items-center gap-2 bg-blue-900/60 hover:bg-blue-900/80 border border-amber-400/50 text-amber-300 font-semibold px-5 py-3.5 rounded-xl transition-all">
+                        <span>📖 Xem hướng dẫn & Tải file</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-inner">
+                <iframe id="mainIframe"
+                        title="Khung nhúng bản đồ Tây Ninh và website trường THPT Lê Duẩn"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=106.0300%2C11.2700%2C106.1700%2C11.3500&layer=mapnik"
+                        class="w-full h-[380px] sm:h-[420px] border-0"
+                        loading="lazy"
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-50 border border-amber-200/80 rounded-xl p-4 text-xs sm:text-sm text-amber-900">
+                <p>
+                    <strong>Lưu ý:</strong> Một số trình duyệt hoặc máy chủ website bên ngoài có thể chặn hiển thị trong <code>&lt;iframe&gt;</code> vì chính sách bảo mật (<em>X-Frame-Options</em>). Nếu tab "Trang web Trường" không hiển thị, bạn vui lòng bấm nút mở trực tiếp bên cạnh.
+                </p>
+                <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg transition-colors">
+                    Mở tab mới ↗
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 9. BIỂU MẪU (FORM) ==================== -->
+        <section id="lien-he" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Phần 7 • Biểu mẫu tương tác</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-school-navy mt-1">Đăng ký Tư vấn Tuyển sinh & Liên hệ</h2>
+                <p class="text-slate-600 text-sm mt-2">Điền đầy đủ thông tin bên dưới để nhận tư vấn về chương trình học và các câu lạc bộ tại Trường THPT Lê Duẩn - Tây Ninh.</p>
+            </div>
+
+            <form id="contactForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Họ tên (text) -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên <span class="text-red-500">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="VD: Nguyễn Văn An"
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Địa chỉ Email <span class="text-red-500">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="VD: an.nguyen@example.com"
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                    </div>
+
+                    <!-- Số điện thoại (tel) -->
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Số điện thoại <span class="text-red-500">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="VD: 0912345678"
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                    </div>
+
+                    <!-- Ngày sinh (date) -->
+                    <div>
+                        <label for="dob" class="block text-sm font-semibold text-slate-700 mb-1.5">Ngày sinh</label>
+                        <input type="date" id="dob" name="dob"
+                               class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                    </div>
+
+                    <!-- Giới tính (radio) -->
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-700 mb-2">Giới tính</span>
+                        <div class="flex items-center gap-6 py-2">
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                                <input type="radio" name="gender" value="Nam" checked class="w-4 h-4 text-school-blue focus:ring-amber-400">
+                                Nam
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                                <input type="radio" name="gender" value="Nữ" class="w-4 h-4 text-school-blue focus:ring-amber-400">
+                                Nữ
+                            </label>
+                            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                                <input type="radio" name="gender" value="Khác" class="w-4 h-4 text-school-blue focus:ring-amber-400">
+                                Khác
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Khối lớp quan tâm (select) -->
+                    <div>
+                        <label for="grade" class="block text-sm font-semibold text-slate-700 mb-1.5">Khối lớp quan tâm</label>
+                        <select id="grade" name="grade"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition">
+                            <option value="Lớp 10">Khối 10 (Tuyển sinh mới)</option>
+                            <option value="Lớp 11">Khối 11</option>
+                            <option value="Lớp 12">Khối 12</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Sở thích / CLB quan tâm (checkbox) -->
+                <div>
+                    <span class="block text-sm font-semibold text-slate-700 mb-2">Câu lạc bộ / Lĩnh vực quan tâm</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                            <input type="checkbox" name="clubs" value="Tin học & STEM" class="w-4 h-4 rounded text-school-blue focus:ring-amber-400">
+                            Tin học & STEM
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                            <input type="checkbox" name="clubs" value="Tiếng Anh" class="w-4 h-4 rounded text-school-blue focus:ring-amber-400">
+                            CLB Tiếng Anh
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                            <input type="checkbox" name="clubs" value="Văn nghệ" class="w-4 h-4 rounded text-school-blue focus:ring-amber-400">
+                            Văn nghệ & Âm nhạc
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-700">
+                            <input type="checkbox" name="clubs" value="Thể thao" class="w-4 h-4 rounded text-school-blue focus:ring-amber-400">
+                            Thể thao
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Lời nhắn (textarea) -->
+                <div>
+                    <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5">Lời nhắn / Câu hỏi cần tư vấn</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung câu hỏi của bạn..."
+                              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition resize-y"></textarea>
+                </div>
+
+                <!-- Nút Gửi & Nhập lại -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <button type="submit"
+                            class="bg-school-navy hover:bg-school-blue text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition-all">
+                        Gửi đăng ký
+                    </button>
+                    <button type="reset"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-6 py-3 rounded-xl transition-colors">
+                        Nhập lại
+                    </button>
+                </div>
+            </form>
+
+            <!-- Hộp thông báo xác nhận sau khi gửi form (thay thế alert) -->
+            <div id="formResult" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 animate-toast">
+                <div class="flex items-start gap-3">
+                    <div class="pt-2 border-t border-blue-200/70 text-xs text-slate-500 space-y-1">
+                        <div>• Địa chỉ web: <strong>thptleduan.giaoductayninh.vn</strong></div>
+                        <div>• Đơn vị chủ quản: Sở GD&ĐT Tây Ninh</div>
+                        <div>• Bản quyền: <strong>Đặng Ngọc Như Ý</strong> & <strong>Nguyễn Ngọc Quỳnh Như</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+            <!-- Hộp thông báo xác nhận sau khi gửi form (thay thế alert) -->
+            <div id="formResult" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 animate-toast">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 font-bold">✓</div>
+                    <div class="space-y-1 text-sm">
+                        <h4 class="font-bold text-base text-emerald-800">Gửi thông tin thành công!</h4>
+                        <p id="formSummary" class="text-emerald-700"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. THÔNG TIN DỰ ÁN & HƯỚNG DẪN ==================== -->
+        <section id="huong-dan" class="bg-gradient-to-br from-school-navy via-school-blue to-school-navy text-white rounded-3xl shadow-lg p-6 sm:p-10 border border-amber-400/30">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                        Tài liệu & Thông tin bản quyền dự án
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                        Hướng dẫn & Giới thiệu chi tiết về trang web
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        © 2026 Bản quyền thuộc về <strong class="text-amber-300">Đặng Ngọc Như Ý</strong> và <strong class="text-amber-300">Nguyễn Ngọc Quỳnh Như</strong>. Thiết kế & phát triển bởi học sinh Trường THPT Lê Duẩn - Tây Ninh.
+                    </p>
+                    <p class="text-slate-300 text-sm">
+                        Xem trực tiếp cấu trúc kỹ thuật (HTML5, CSS3, Tailwind CSS, JavaScript), danh sách các thẻ đã sử dụng và hướng dẫn sử dụng từng phần, hoặc tải về file tài liệu hướng dẫn để lưu trữ và báo cáo.
+                    </p>
+                </div>
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                    <button type="button" onclick="openGuideModal()"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-school-navy font-bold px-5 py-3.5 rounded-xl shadow-lg transition-all">
+                        <span>📖 Xem hướng dẫn trực tiếp</span>
+                    </button>
+                    <button type="button" onclick="downloadGuideTxt()"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-5 py-3 rounded-xl transition-all">
+                        <span>⬇️ Tải file hướng dẫn (.txt)</span>
+                    </button>
+                    <button type="button" onclick="downloadGuideHtml()"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-semibold px-5 py-3 rounded-xl transition-all">
+                        <span>📄 Tải file hướng dẫn (.html)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL HƯỚNG DẪN & GIỚI THIỆU CHI TIẾT ==================== -->
+    <div id="guideModal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeGuideModalOnBackdrop(event)">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200 animate-toast">
+            <!-- Header Modal -->
+            <div class="bg-school-navy text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-500">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold">Hướng dẫn & Giới thiệu chi tiết trang web</h3>
+                    <p class="text-xs text-amber-300 mt-0.5">© 2026 Đặng Ngọc Như Ý & Nguyễn Ngọc Quỳnh Như • THPT Lê Duẩn - Tây Ninh</p>
+                </div>
+                <button type="button" onclick="closeGuideModal()" aria-label="Đóng hộp thoại"
+                        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors text-lg font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Nội dung cuộn được -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-700 text-sm leading-relaxed">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-950">
+                    <h4 class="font-bold text-base text-school-navy mb-1">1. Thông tin bản quyền dự án</h4>
+                    <p>
+                        <strong>© 2026 Bản quyền thuộc về Đặng Ngọc Như Ý và Nguyễn Ngọc Quỳnh Như.</strong><br>
+                        Thiết kế & phát triển bởi học sinh Trường THPT Lê Duẩn - Tây Ninh.<br>
+                        Website chính thức nhà trường: <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-school-blue">http://thptleduan.giaoductayninh.vn/</a>
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-base text-school-navy mb-2">2. Cấu trúc & Các công nghệ đã sử dụng</h4>
+                    <ul class="list-disc list-inside space-y-1.5 marker:text-amber-500">
+                        <li><strong>HTML5 ngữ nghĩa:</strong> Tổ chức rõ ràng với các thẻ <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+                        <li><strong>Định dạng văn bản:</strong> Sử dụng đầy đủ <code>&lt;h1&gt;-&lt;h3&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;small&gt;</code>.</li>
+                        <li><strong>Danh sách (Lists):</strong> Đủ 3 loại danh sách không thứ tự (<code>&lt;ul&gt;</code>), có thứ tự (<code>&lt;ol&gt;</code>) và danh sách mô tả (<code>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</code>).</li>
+                        <li><strong>Bảng dữ liệu (Table):</strong> Thẻ <code>&lt;table&gt;</code> hiển thị thời khóa biểu với CSS kẻ sọc (zebra striping) và hiệu ứng rê chuột (hover).</li>
+                        <li><strong>Đa phương tiện (Media):</strong> Hình ảnh (<code>&lt;img&gt;</code> kèm fallback), âm thanh (<code>&lt;audio controls&gt;</code>) và video (<code>&lt;video controls&gt;</code>).</li>
+                        <li><strong>Nhúng nội dung (Iframe):</strong> Thẻ <code>&lt;iframe&gt;</code> cho phép chuyển đổi giữa bản đồ Tây Ninh và cổng thông tin nhà trường.</li>
+                        <li><strong>Biểu mẫu (Form):</strong> Gồm các trường <code>text</code>, <code>email</code>, <code>tel</code>, <code>date</code>, <code>radio</code>, <code>select</code>, <code>checkbox</code>, <code>textarea</code> và xác nhận bằng JavaScript.</li>
+                        <li><strong>CSS & Responsive:</strong> Kết hợp Tailwind CSS và CSS tùy chỉnh, tương thích tốt trên điện thoại, máy tính bảng và máy tính.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-base text-school-navy mb-2">3. Hướng dẫn sử dụng từng phần trên trang web</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 marker:font-bold marker:text-school-blue">
+                        <li><strong>Thanh điều hướng (Navbar):</strong> Bấm vào các mục để cuộn mượt đến từng phần, hoặc bấm nút <em>Web Chính Thức</em> để mở website THPT Lê Duẩn ở tab mới.</li>
+                        <li><strong>Thư viện Hình ảnh, Nhạc & Video:</strong> Nhấn nút Play (▶) trên khung Audio để nghe nhạc nền và trên khung Video để xem video giới thiệu mẫu.</li>
+                        <li><strong>Khu vực Iframe:</strong> Dùng hai nút <em>Bản đồ Tây Ninh</em> và <em>Trang web Trường</em> để chuyển đổi nội dung hiển thị. Nếu website ngoài chặn nhúng iframe, bấm <em>Mở tab mới ↗</em>.</li>
+                        <li><strong>Biểu mẫu Đăng ký tư vấn:</strong> Điền thông tin có dấu (*) bắt buộc, chọn khối lớp/CLB rồi nhấn <em>Gửi đăng ký</em> để xem hộp xác nhận thông tin ngay trên trang.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="downloadGuideTxt()"
+                            class="bg-school-navy hover:bg-school-blue text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
+                        ⬇️ Tải hướng dẫn (.txt)
+                    </button>
+                    <button type="button" onclick="downloadGuideHtml()"
+                            class="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
+                        📄 Tải hướng dẫn (.html)
+                    </button>
+                </div>
+                <button type="button" onclick="closeGuideModal()"
+                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-5 py-2 rounded-xl transition-colors">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
+    <footer class="bg-school-navy text-slate-300 pt-12 pb-8 px-4 sm:px-6 lg:px-8 border-t-4 border-amber-500">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+            <div class="space-y-3">
+                <h3 class="text-lg font-extrabold text-white tracking-wide">TRƯỜNG THPT LÊ DUẨN - TÂY NINH</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Xây dựng môi trường học tập thân thiện, tích cực, sáng tạo và hội nhập. Đồng hành cùng học sinh trên con đường chinh phục tri thức.
+                </p>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400">Liên kết nhanh</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#gioi-thieu" class="hover:text-white transition">Giới thiệu chung</a></li>
+                    <li><a href="#lich-hoc" class="hover:text-white transition">Thời khóa biểu tham khảo</a></li>
+                    <li><a href="#thu-vien" class="hover:text-white transition">Thư viện Hình ảnh & Video</a></li>
+                    <li><a href="#lien-he" class="hover:text-white transition">Đăng ký tư vấn tuyển sinh</a></li>
+                </ul>
+            </div>
+            <div class="space-y-3">
+                <h4 class="text-sm font-bold uppercase tracking-wider text-amber-400">Cổng thông tin chính thức</h4>
+                <p class="text-sm text-slate-400">Truy cập trực tiếp website nhà trường:</p>
+                <a href="http://thptleduan.giaoductayninh.vn/" target="_blank" rel="noopener noreferrer"
+        <div class="max-w-7xl mx-auto pt-6 text-center space-y-2">
+            <p class="text-sm font-semibold text-amber-300">
+                © 2026 Bản quyền thuộc về <span class="text-white">Đặng Ngọc Như Ý</span> và <span class="text-white">Nguyễn Ngọc Quỳnh Như</span>. Thiết kế &amp; phát triển bởi học sinh Trường THPT Lê Duẩn - Tây Ninh.
+            </p>
+            <p class="text-xs text-slate-400">
+                Trang web giới thiệu Trường THPT Lê Duẩn - Tây Ninh • Thiết kế đáp ứng đa thiết bị (Responsive HTML5 / CSS3 / JS).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC ==================== -->
+    <script>
+        // 1. Bật/tắt menu di động
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Đóng menu mobile khi bấm vào liên kết
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Chuyển đổi nội dung Iframe giữa Bản đồ Tây Ninh & Trang web Trường
+        function switchIframe(mode) {
+            const iframe = document.getElementById('mainIframe');
+            const btnMap = document.getElementById('btnMap');
+            const btnSchool = document.getElementById('btnSchool');
+
+            if (mode === 'map') {
+                iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=106.0300%2C11.2700%2C106.1700%2C11.3500&layer=mapnik';
+                btnMap.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-school-navy text-white shadow';
+                btnSchool.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-school-navy';
+            } else {
+                iframe.src = 'http://thptleduan.giaoductayninh.vn/';
+                btnSchool.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-school-navy text-white shadow';
+                btnMap.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-school-navy';
+            }
+        }
+
+        // 3. Xử lý gửi biểu mẫu (Form) và hiển thị thông báo xác nhận
+        const contactForm = document.getElementById('contactForm');
+        const formResult = document.getElementById('formResult');
+        const formSummary = document.getElementById('formSummary');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const grade = document.getElementById('grade').value;
+            const checkedClubs = Array.from(document.querySelectorAll('input[name="clubs"]:checked'))
+                                      .map(cb => cb.value);
+
+            const clubText = checkedClubs.length > 0 
+                ? ` CLB quan tâm: <strong>${checkedClubs.join(', ')}</strong>.` 
+                : '';
+
+            formSummary.innerHTML = `Cảm ơn <strong>${name}</strong> đã đăng ký tư vấn cho <strong>${grade}</strong>. Nhà trường sẽ liên hệ lại qua email <strong>${email}</strong> hoặc SĐT <strong>${phone}</strong>.${clubText}`;
+            formResult.classList.remove('hidden');
+            formResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // Ẩn thông báo khi nhấn nút Nhập lại
+        contactForm.addEventListener('reset', () => {
+            formResult.classList.add('hidden');
+        });
+
+        // 4. Đóng/mở Modal Hướng dẫn & Giới thiệu chi tiết
+        const guideModal = document.getElementById('guideModal');
+
+        function openGuideModal() {
+            guideModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGuideModal() {
+            guideModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeGuideModalOnBackdrop(event) {
+            if (event.target === guideModal) {
+                closeGuideModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !guideModal.classList.contains('hidden')) {
+                closeGuideModal();
+            }
+        });
+
+        // 5. Tạo nội dung và tải xuống file hướng dẫn (.txt và .html)
+        function triggerDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadGuideTxt() {
+            const txtContent = [
+                '====================================================================',
+                '  HƯỚNG DẪN & GIỚI THIỆU CHI TIẾT VỀ TRANG WEB',
+                '  TRƯỜNG THPT LÊ DUẨN - TÂY NINH',
+                '====================================================================',
+                '',
+                '© 2026 Bản quyền thuộc về Đặng Ngọc Như Ý và Nguyễn Ngọc Quỳnh Như.',
+                'Thiết kế & phát triển bởi học sinh Trường THPT Lê Duẩn - Tây Ninh.',
+                'Website chính thức: http://thptleduan.giaoductayninh.vn/',
+                '',
+                '1. GIỚI THIỆU TỔNG QUAN',
+                '   Trang web được xây dựng nhằm giới thiệu tổng thể về Trường THPT',
+                '   Lê Duẩn - Tây Ninh với giao diện hiện đại, hỗ trợ hiển thị tốt',
+                '   trên máy tính, máy tính bảng và điện thoại di động (responsive).',
+                '',
+                '2. CÁC THÀNH PHẦN HTML / CSS / JAVASCRIPT ĐÃ SỬ DỤNG',
+                '   - Định dạng chữ: h1-h3, p, strong, em, u, mark, sup, sub,',
+                '     blockquote, small.',
+                '   - Danh sách: ul (không thứ tự), ol (có thứ tự), dl/dt/dd (mô tả).',
+                '   - Bảng dữ liệu: table, thead, tbody, tr, th, td (kẻ sọc & hover).',
+                '   - Đa phương tiện: img (kèm fallback), audio controls, video controls.',
+                '   - Nhúng nội dung: iframe chuyển đổi bản đồ Tây Ninh & web trường.',
+                '   - Biểu mẫu (Form): text, email, tel, date, radio, select,',
+                '     checkbox, textarea và xử lý xác nhận bằng JavaScript.',
+                '   - CSS & Responsive: Tailwind CSS kết hợp CSS tùy chỉnh.',
+                '',
+                '3. HƯỚNG DẪN SỬ DỤNG TỪNG PHẦN',
+                '   - Thanh điều hướng: Bấm vào các mục để cuộn đến từng phần hoặc',
+                '     bấm "Web Chính Thức" để mở cổng thông tin của trường.',
+                '   - Nhạc & Video: Nhấn nút Play để phát âm thanh/video mẫu.',
+                '   - Iframe: Bấm chuyển đổi giữa "Bản đồ Tây Ninh" và "Trang web Trường".',
+                '     Nếu trình duyệt chặn nhúng trang ngoài, hãy bấm "Mở tab mới".',
+                '   - Form liên hệ: Điền đầy đủ thông tin có dấu (*) rồi nhấn "Gửi đăng ký".',
+                '',
+                '====================================================================',
+                'Bản quyền © 2026: Đặng Ngọc Như Ý & Nguyễn Ngọc Quỳnh Như',
+                '===================================================================='
+            ].join('\n');
+
+            triggerDownload(txtContent, 'Huong-Dan-Website-THPT-Le-Duan.txt', 'text/plain;charset=utf-8');
+        }
+
+        function downloadGuideHtml() {
+            const htmlContent = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn & Giới thiệu Website THPT Lê Duẩn - Tây Ninh</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.65; max-width: 860px; margin: 32px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; }
+        .card { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(15,41,74,0.08); border-top: 6px solid #0f294a; }
+        h1 { color: #0f294a; margin-top: 0; }
+        h2 { color: #1a4980; border-bottom: 2px solid #fef3c7; padding-bottom: 6px; margin-top: 24px; }
+        .copyright { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 8px; margin: 16px 0; }
+        a { color: #1a4980; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Hướng dẫn &amp; Giới thiệu chi tiết Website THPT Lê Duẩn - Tây Ninh</h1>
+        <div class="copyright">
+            <strong>© 2026 Bản quyền thuộc về Đặng Ngọc Như Ý và Nguyễn Ngọc Quỳnh Như.</strong><br>
+            Thiết kế &amp; phát triển bởi học sinh Trường THPT Lê Duẩn - Tây Ninh.<br>
+            Website chính thức: <a href="http://thptleduan.giaoductayninh.vn/" target="_blank">http://thptleduan.giaoductayninh.vn/</a>
+        </div>
+        <h2>1. Các thành phần HTML, CSS &amp; JS đã sử dụng</h2>
+        <ul>
+            <li><strong>Định dạng chữ:</strong> h1-h3, p, strong, em, u, mark, sup, sub, blockquote, small.</li>
+            <li><strong>Danh sách:</strong> ul (CLB), ol (Nội quy), dl/dt/dd (Thông tin chung).</li>
+            <li><strong>Bảng dữ liệu:</strong> Thời khóa biểu với hiệu ứng kẻ sọc (zebra) và rê chuột (hover).</li>
+            <li><strong>Đa phương tiện:</strong> Hình ảnh (&lt;img&gt;), Âm thanh (&lt;audio controls&gt;), Video (&lt;video controls&gt;).</li>
+            <li><strong>Iframe:</strong> Chuyển đổi trực tiếp giữa Bản đồ Tây Ninh và Website trường.</li>
+            <li><strong>Biểu mẫu (Form):</strong> Đầy đủ text, email, tel, date, radio, select, checkbox, textarea và xác nhận bằng JavaScript.</li>
+        </ul>
+        <h2>2. Hướng dẫn sử dụng</h2>
+        <ol>
+            <li>Sử dụng thanh điều hướng phía trên để di chuyển nhanh đến từng mục trên trang web.</li>
+            <li>Nhấn nút <strong>Web Chính Thức</strong> để truy cập cổng thông tin điện tử của trường.</li>
+            <li>Tại khu vực Media, nhấn Play để phát nhạc nền và video giới thiệu mẫu.</li>
+            <li>Tại khu vực Iframe, bấm nút chuyển đổi bản đồ / trang web trường.</li>
+            <li>Điền biểu mẫu tư vấn tuyển sinh và nhấn <strong>Gửi đăng ký</strong> để xem thông báo xác nhận.</li>
+        </ol>
+    </div>
+</body>
+</html>`;
+
+            triggerDownload(htmlContent, 'Huong-Dan-Website-THPT-Le-Duan.html', 'text/html;charset=utf-8');
+        }
+    </script>
+</body>
+</html>
